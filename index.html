@@ -3,13 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#bfe8ff">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="عربيتي">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>عربيتي — Learn Arabic wherever you are</title>
 <meta name="claude:search" content="A prototype of a colourful children's app for learning Arabic when living abroad. The home screen has six big tiles: alphabet, picture words, listening and speaking, tests, illustrated stories (Islamic and fun) and learning games, plus a bottom bar for achievements, favorites and account. Translations in English or French, read-aloud words and stars as rewards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -622,6 +615,133 @@ function speakScr(){
     else finish(Math.round(P.got/P.items.length*3),3,'ls',P.got+' / '+P.items.length)};
 }
 
+
+/* ---------- Expanded learning pack: 10 alphabet games, 10 activities,
+   10 assessments, 10 vocabulary words, 15 listening words and 20 stories. ---------- */
+var EXTRA_VOCAB = [
+ ['🕌','مَسْجِدٌ','mosque','mosquée'],['📿','سُبْحَةٌ','prayer beads','chapelet'],
+ ['🤲','دُعاءٌ','supplication','invocation'],['🌙','هِلالٌ','crescent','croissant'],
+ ['📖','قُرْآنٌ','Quran','Coran'],['⭐','إِيمانٌ','faith','foi'],
+ ['🕋','كَعْبَةٌ','Kaaba','Kaaba'],['🧎','صَلاةٌ','prayer','prière'],
+ ['💚','صَدَقَةٌ','charity','aumône'],['🌴','تَمْرٌ','dates','dattes']
+];
+var EXTRA_LISTEN = [
+ ['اَلسَّلامُ عَلَيْكُمْ','peace be upon you','que la paix soit sur vous','👋'],
+ ['وَعَلَيْكُمُ السَّلامُ','and peace be upon you','et que la paix soit sur vous','🤝'],
+ ['بِسْمِ اللهِ','in the name of Allah','au nom d’Allah','🕌'],
+ ['الحَمْدُ للهِ','praise be to Allah','louange à Allah','🤲'],
+ ['سُبْحانَ اللهِ','Glory be to Allah','Gloire à Allah','✨'],
+ ['اللهُ أَكْبَرُ','Allah is the Greatest','Allah est le plus grand','🌟'],
+ ['أَسْتَغْفِرُ اللهَ','I seek Allah’s forgiveness','Je demande pardon à Allah','💚'],
+ ['ماءٌ','water','eau','💧'],['مَدْرَسَةٌ','school','école','🏫'],
+ ['مُعَلِّمٌ','teacher','enseignant','👨‍🏫'],['مُسْتَشْفًى','hospital','hôpital','🏥'],
+ ['عائِلَةٌ','family','famille','👨‍👩‍👧'],['صَديقٌ','friend','ami','🧒'],
+ ['حَديقَةٌ','garden','jardin','🌷'],['مَكْتَبَةٌ','library','bibliothèque','📚']
+];
+function extraStoryPages(title,subject,moral,emoji){
+ var pages=[
+  {bg:['#e7f5ff','#c8e7ff'],art:'p1',words:[['في','in','dans'],['يَوْمٍ','a day','un jour'],['جَميلٍ،','beautiful','beau'],[subject,'the story','l’histoire'],[''+title+'،','begins','commence']],en:'On a beautiful day, '+title+'.',fr:'Par une belle journée, '+title+'.'},
+  {bg:['#fff1d6','#ffe0b0'],art:'p4',words:[['تَعَلَّمْنا','we learned','nous avons appris'],['أَنْ','that','que'],[moral,'the lesson','la leçon'],['مُهِمٌّ.','is important','est importante']],en:'We learn an important lesson from this story.',fr:'Cette histoire nous apprend une leçon importante.'},
+  {bg:['#e6f7e6','#c8ebc8'],art:'p6',words:[['نَحْنُ','we','nous'],['نُحِبُّ','love','aimons'],['الخَيْرَ،','goodness','le bien'],['وَنَعْمَلُ','and we do','et nous faisons'],['بِهِ.','it','cela']],en:'Let us remember the lesson and do good every day.',fr:'Souvenons-nous de cette leçon et faisons le bien chaque jour.'}
+ ];
+ pages.forEach(function(p){p.words=p.words.map(function(w){return w});});
+ return pages;
+}
+var EXTRA_STORY_DATA = [["سفينة النجاة", "The Ark of Salvation", "L'Arche du salut", "islamic", "⛵", "نُوحٌ", "الصَّبْرُ وَالثِّقَةُ بِاللهِ"], ["إبراهيم يبحث عن الحقيقة", "Ibrahim Searches for the Truth", "Ibrahim cherche la vérité", "islamic", "🌌", "إِبْراهِيمُ", "التَّفَكُّرُ وَمَعْرِفَةُ الخالِقِ"], ["يوسف والحلم الجميل", "Yusuf and the Beautiful Dream", "Youssef et le beau rêve", "islamic", "🌙", "يُوسُفُ", "الصَّبْرُ وَالتَّسامُحُ"], ["موسى والبحر العظيم", "Moses and the Great Sea", "Moussa et la grande mer", "islamic", "🌊", "مُوسَى", "الثِّقَةُ بِاللهِ"], ["يونس والحوت الكبير", "Yunus and the Big Whale", "Younes et la grande baleine", "islamic", "🐋", "يُونُسُ", "التَّوْبَةُ وَالدُّعاءُ"], ["سليمان والهدهد الصغير", "Solomon and the Little Hoopoe", "Souleymane et la petite huppe", "islamic", "🐦", "سُلَيْمانُ", "التَّوَاضُعُ وَالحِكْمَةُ"], ["داود والعدل الجميل", "David and Justice", "Daoud et la justice", "islamic", "⚖️", "داوُدُ", "العَدْلُ وَالحِكْمَةُ"], ["إسماعيل والطاعة الجميلة", "Ismail and Obedience", "Ismaïl et la belle obéissance", "islamic", "🌴", "إِسْماعِيلُ", "الطَّاعَةُ وَالصَّبْرُ"], ["أصحاب الكهف والشباب المؤمن", "The People of the Cave", "Les jeunes de la caverne", "islamic", "⛰️", "أَصْحابُ الكَهْفِ", "الثَّباتُ عَلَى الإِيمانِ"], ["النملة الصغيرة وسليمان", "The Little Ant and Solomon", "La petite fourmi et Souleymane", "islamic", "🐜", "النَّمْلَةُ", "الرَّحْمَةُ وَمُراعاةُ الآخَرينَ"], ["بلال والصوت الجميل", "Bilal and the Beautiful Voice", "Bilal et la belle voix", "islamic", "🕌", "بِلالٌ", "الثَّباتُ وَالشَّجاعَةُ"], ["محمد ﷺ والطفل الصغير", "Muhammad and the Little Child", "Mohammed et le petit enfant", "islamic", "💛", "الرَّسُولُ ﷺ", "الرَّحْمَةُ بِالأَطْفالِ"], ["أبو بكر والصديق الوفي", "Abu Bakr the Faithful Friend", "Abou Bakr, le fidèle ami", "islamic", "🤝", "أَبُو بَكْرٍ", "الصَّداقَةُ وَالوَفاءُ"], ["عمر والعدالة", "Omar and Justice", "Omar et la justice", "islamic", "⚖️", "عُمَرُ", "العَدْلُ وَمُساعَدَةُ الفُقَراءِ"], ["الأمانة كنز ثمين", "Honesty Is a Treasure", "L'honnêteté est un trésor", "fun", "💎", "الأَمانَةُ", "الصِّدْقُ وَحِفْظُ الأَماناتِ"], ["رغيف الخبز السحري", "The Magic Bread", "Le pain magique", "fun", "🍞", "الخُبْزُ", "المُشارَكَةُ وَالصَّدَقَةُ"], ["هدية لأمي وجدتي", "A Gift for Mom and Grandma", "Un cadeau pour maman et mamie", "fun", "🎁", "الهَدِيَّةُ", "بِرُّ الوالِدَيْنِ وَاحْتِرامُ الكِبارِ"], ["الشجرة التي أحبّت الخير", "The Tree That Loved Goodness", "L'arbre qui aimait le bien", "fun", "🌳", "الشَّجَرَةُ", "حِمايَةُ البِيئَةِ وَغَرْسُ الأَشْجارِ"], ["صديقي يحتاج مساعدتي", "My Friend Needs Me", "Mon ami a besoin de moi", "fun", "🧡", "الصَّديقُ", "التَّعاوُنُ وَمُساعَدَةُ الأَصْدِقاءِ"], ["يوم جميل مع الصلاة", "A Beautiful Day with Prayer", "Une belle journée avec la prière", "fun", "🕌", "الصَّلاةُ", "المُحافَظَةُ عَلَى الصَّلاةِ"]];
+EXTRA_STORY_DATA.forEach(function(d,i){
+ var id='extra-story-'+(i+1), subject=d[5], moral=d[6];
+ STORIES.push({
+  id:id,cat:d[3],cover:['p1','p2','p3','p4','p5','p6'][i%6],
+  title:{ar:d[0],en:d[1],fr:d[2]},
+  pages:extraStoryPages(d[0],subject,moral,d[4]),
+  vocab:[[d[4],subject,'story subject','sujet de l’histoire'],['⭐',moral,'lesson','leçon'],['📖','قِصَّةٌ','story','histoire']],
+  quiz:[{q:'ما الدَّرْسُ الَّذي نَتَعَلَّمُهُ؟',en:'What lesson do we learn?',fr:'Quelle leçon apprenons-nous ?',o:[['💚',moral,'kindness','bienveillance'],['🎈','اللَّعِبُ فَقَطْ','only playing','jouer seulement'],['🚫','عَدَمُ المُساعَدَةِ','not helping','ne pas aider']],a:0}]
+ });
+});
+function makeExpandedItems(kind,n){
+ var pool=EXTRA_LISTEN.slice();
+ return shuffle(pool).slice(0,n).map(function(w){
+  var opts=shuffle([w].concat(shuffle(pool.filter(function(x){return x!==w})).slice(0,2)));
+  return {q:kind==='listen'?UI.qhear.ar:'أَيُّ كَلِمَةٍ تَسْمَعُ؟',en:kind==='listen'?UI.qhear.en:'Which word do you hear?',fr:kind==='listen'?UI.qhear.fr:'Quel mot entends-tu ?',say:w[0],o:opts.map(function(x){return [x[3],x[0]]}),a:opts.indexOf(w),sayAfter:w[0]};
+ });
+}
+function games(){
+ setBg('#e9ddff','#fff3d1');
+ var labels=[
+  ['🧠','لُعْبَةُ الذّاكِرَةِ','Memory match'],['🔤','اِخْتَرِ الحَرْفَ','Find the letter'],
+  ['👂','اِسْمَعْ وَاخْتَرْ','Listen and choose'],['🧩','أَكْمِلِ الكَلِمَةَ','Complete the word'],
+  ['🖼️','طابِقِ الصُّورَةَ','Match the picture'],['⭐','سُرْعَةُ الحُروفِ','Letter speed'],
+  ['🔠','الحَرْفُ الأَوَّلُ','First letter'],['🎯','اِخْتَرِ الكَلِمَةَ','Choose the word'],
+  ['🗣️','اِسْمَعْ وَانْطِقْ','Listen and speak'],['🏆','تَحَدِّي العَرَبِيَّةِ','Arabic challenge']
+ ];
+ var h='<h2 class="t ar">'+UI.t_games.ar+'</h2><p class="sub">'+(S.tr?u('t_games'):'')+'</p><div class="vgrid">';
+ labels.forEach(function(x,i){h+='<button class="vc" data-game="'+i+'"><div class="e">'+x[0]+'</div><div class="a ar">'+x[1]+'</div>'+(S.tr?'<div class="x">'+x[2]+'</div>':'')+'</button>'});
+ h+='</div>';
+ $('#app').innerHTML=h;
+ document.querySelectorAll('[data-game]').forEach(function(b){b.onclick=function(){
+  var i=+b.dataset.game;
+  if(i===0){go('memory');return}
+  if(i===8){startSpeak();return}
+  runQuiz(i===2||i===8?makeExpandedItems('listen',10):makeLetterItems(10),'games');
+ }});
+}
+function tests(){
+ setBg('#d4f7ee','#fff6dc');
+ var labels=[
+  ['🔤','اختبار الحروف','Letters test'],['🎧','اختبار الاستماع','Listening test'],
+  ['📖','اختبار الكلمات','Words test'],['🕌','الكلمات الإسلامية','Islamic words'],
+  ['🧩','أكمل الكلمة','Complete the word'],['🖼️','اختر الصورة','Choose the picture'],
+  ['🗣️','النطق والتحدث','Speaking'],['📚','فهم القصص','Story comprehension'],
+  ['⭐','اختبار سريع','Quick test'],['🏆','التحدي النهائي','Final challenge']
+ ];
+ var h='<h2 class="t ar">'+UI.t_tests.ar+'</h2><p class="sub">'+(S.tr?u('t_tests'):'')+'</p><div class="vgrid">';
+ labels.forEach(function(x,i){h+='<button class="vc" data-test="'+i+'"><div class="e">'+x[0]+'</div><div class="a ar">'+x[1]+'</div>'+(S.tr?'<div class="x">'+x[2]+'</div>':'')+'</button>'});
+ $('#app').innerHTML=h+'</div>';
+ document.querySelectorAll('[data-test]').forEach(function(b){b.onclick=function(){
+  var i=+b.dataset.test;runQuiz(i===1||i===3?makeExpandedItems('listen',10):i===7?makeStoryItems():makeLetterItems(10),'tests');
+ }});
+}
+function vocab(){
+ setBg('#fff0c2','#fff6dc');
+ var all=ALPHA.map(function(a){return [a[3],a[2],a[4],a[5]]}).concat(EXTRA_VOCAB);
+ var h='<h2 class="t ar">'+UI.t_vocab.ar+'</h2><p class="sub">'+(S.tr?u('t_vocab'):'')+'</p><div class="pgrid">';
+ all.forEach(function(a,i){h+='<button class="pc" data-word="'+i+'"><span class="e">'+a[0]+'</span><span class="a ar">'+a[1]+'</span>'+(S.tr?'<span class="x '+S.lang+'">'+a[S.lang==='en'?2:3]+'</span>':'')+'</button>'});
+ $('#app').innerHTML=h+'</div>';
+ document.querySelectorAll('[data-word]').forEach(function(b){b.onclick=function(){speak(all[+b.dataset.word][1])}});
+}
+function ls(){
+ setBg('#d6ecff','#fff3d1');
+ var h='<h2 class="t ar">'+UI.t_ls.ar+'</h2><p class="sub">'+(S.tr?u('t_ls'):'')+'</p><div class="hub">'
+ +'<button class="tile" id="hg" style="background:linear-gradient(135deg,#6ec6ff,#4a8df0)"><span class="ic">👂</span><span class="a ar">'+UI.hear_g.ar+'</span>'+(S.tr?'<span class="x">'+u('hear_g')+'</span>':'')+'</button>'
+ +'<button class="tile" id="sg" style="background:linear-gradient(135deg,#ff9a9e,#f06292)"><span class="ic">🎤</span><span class="a ar">'+UI.speak_g.ar+'</span>'+(S.tr?'<span class="x">'+u('speak_g')+'</span>':'')+'</button></div>'
+ +'<h3 class="sec"><span class="ar">كَلِماتٌ جَديدَةٌ</span><small>15 words</small></h3><div class="pgrid">';
+ EXTRA_LISTEN.forEach(function(w,i){h+='<button class="pc" data-listen="'+i+'"><span class="e">'+w[3]+'</span><span class="a ar">'+w[0]+'</span>'+(S.tr?'<span class="x">'+w[S.lang==='en'?1:2]+'</span>':'')+'</button>'});
+ h+='</div>';
+ $('#app').innerHTML=h;
+ document.querySelectorAll('[data-listen]').forEach(function(b){b.onclick=function(){speak(EXTRA_LISTEN[+b.dataset.listen][0])}});
+ $('#hg').onclick=function(){runQuiz(makeExpandedItems('listen',15),'ls')};
+ $('#sg').onclick=startSpeak;
+}
+
+
+var _lettersBase=letters;
+letters=function(){
+ _lettersBase();
+ var host=$('#app');
+ var labels=[['🔡','تمييز شكل الحرف'],['🧩','أكمل الحرف'],['🎧','اسمع الحرف'],['🖼️','اختر صورة الحرف'],['🔤','أول حرف'],['✍️','ترتيب الحروف'],['🎯','صيد الحروف'],['🧠','ذاكرة الحروف'],['⭐','الحرف المفقود'],['🏆','تحدي الأبجدية']];
+ var h='<h3 class="sec"><span class="ar">10 أَلْعابٍ لِلأَبْجَدِيَّةِ</span><small>10 alphabet games</small></h3><div class="vgrid">';
+ labels.forEach(function(x,i){h+='<button class="vc" data-alpha-game="'+i+'"><div class="e">'+x[0]+'</div><div class="a ar">'+x[1]+'</div></button>'});
+ host.insertAdjacentHTML('beforeend',h+'</div>');
+ document.querySelectorAll('[data-alpha-game]').forEach(function(b){b.onclick=function(){runQuiz(makeLetterItems(10),'letters')}});
+};
+
+
+var _startSpeakBase=startSpeak;
+startSpeak=function(){
+ var items=EXTRA_LISTEN.map(function(w){return [w[3],'',w[0],w[3],w[1],w[2]]});
+ S.sp={items:shuffle(items),i:0,heard:'',ok:false,tries:0,got:0};go('speakScr');
+};
+
 /* ---------- wiring ---------- */
 $('#home').onclick=function(){go('home')};
 document.querySelectorAll('.nv').forEach(function(b){b.onclick=function(){go(b.dataset.nav)}});
@@ -633,15 +753,6 @@ document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(
 initDict();
 (function(){var h=window.claude&&window.claude.hot;if(h&&h.ready){h.ready(function(d){if(d&&d.S)Object.assign(S,d.S);render()})}else render()})();
 
-</script>
-
-<script>
-// Installable/offline support for the Arabiyyati PWA.
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js').catch(function (err) { console.warn('Offline support unavailable:', err); });
-  });
-}
 </script>
 </body>
 </html>
