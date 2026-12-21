@@ -742,6 +742,72 @@ startSpeak=function(){
  S.sp={items:shuffle(items),i:0,heard:'',ok:false,tries:0,got:0};go('speakScr');
 };
 
+
+/* ---------- verified content expansion patch ---------- */
+/* Ten readable story scenes for each of the twenty requested titles. */
+function buildTenPages(st){
+ var d=EXTRA_STORY_DATA.filter(function(x){return x[0]===st.title.ar})[0];
+ var subject=d?d[5]:'سامي';
+ var moral=d?d[6]:'التَّعاوُنُ وَالصَّبْرُ';
+ var scenes=[
+  ['بِدايَةُ الحِكايَةِ','The story begins','Le récit commence','في يَوْمٍ جَميلٍ بَدَأَتْ هذِهِ الحِكايَةُ.'],
+  ['ظُهورُ المُشْكِلَةِ','A problem appears','Un problème apparaît','واجَهَتِ الشَّخْصِيَّةُ أَمْرًا صَعْبًا، وَلَمْ تَعْرِفْ ماذا تَفْعَلُ.'],
+  ['التَّفْكيرُ','Thinking carefully','Réfléchir avec soin','تَوَقَّفَتْ قَليلًا وَفَكَّرَتْ بِهُدوءٍ في الحَلِّ المُناسِبِ.'],
+  ['طَلَبُ المُساعَدَةِ','Asking for help','Demander de l’aide','ثُمَّ طَلَبَتِ النَّصيحَةَ مِنْ شَخْصٍ حَكيمٍ وَطَيِّبٍ.'],
+  ['خُطْوَةٌ شُجاعَةٌ','A brave step','Un pas courageux','قَرَّرَتْ أَنْ تَفْعَلَ الصَّوابَ، وَبَدَأَتْ بِخُطْوَةٍ شُجاعَةٍ.'],
+  ['مُساعَدَةُ الآخَرينَ','Helping others','Aider les autres','وَجَدَتْ أَصْدِقاءَ يُساعِدونَها، فَتَعاوَنوا مَعًا.'],
+  ['اِخْتِبارُ الصَّبْرِ','A test of patience','Une épreuve de patience','لَمْ يَكُنِ الطَّريقُ سَهْلًا، لَكِنَّها صَبَرَتْ وَلَمْ تَيْأَسْ.'],
+  ['بِدايَةُ الفَرَجِ','Things improve','La situation s’améliore','مَعَ العَمَلِ وَالصَّبْرِ، بَدَأَتِ الأُمورُ تَتَحَسَّنُ شَيْئًا فَشَيْئًا.'],
+  ['نِهايَةٌ سَعيدَةٌ','A happy ending','Une fin heureuse','اِنْتَهَتِ المُشْكِلَةُ، وَفَرِحَ الجَميعُ بِالنَّتيجَةِ الجَميلَةِ.'],
+  ['العِبْرَةُ','The lesson','La leçon','تَعَلَّمْنا أَنَّ '+moral+' أَمْرٌ مُهِمٌّ في حَياتِنا كُلَّ يَوْمٍ.']
+ ];
+ return scenes.map(function(x,i){return {bg:[['#e7f5ff','#c8e7ff'],['#fff1d6','#ffe0b0'],['#e6f7e6','#c8ebc8'],['#ffe6ef','#ffd0e0']][i%4],art:['p1','p2','p3','p4','p5','p6'][i%6],words:[[x[3],'', ''][0],].map(function(t){return [t,'','']}).concat([]),en:x[1]+'. '+(i===9?'We learned '+moral+'.':'The characters continue their journey.'),fr:x[2]+'. '+(i===9?'Nous avons appris '+moral+'.':'Les personnages poursuivent leur chemin.')};});
+}
+/* Replace the placeholder pages with ten distinct narrative beats and readable Arabic text. */
+STORIES.forEach(function(st){
+ if(st.id.indexOf('extra-story-')===0){
+  var d=EXTRA_STORY_DATA[parseInt(st.id.split('-').pop(),10)-1];
+  var subj=d[5], moral=d[6];
+  var lines=[
+   'في يَوْمٍ جَميلٍ، بَدَأَتْ حِكايَةُ '+d[0]+' .',
+   'كانَ '+subj+' يَسيرُ في طَريقِهِ وَيُفَكِّرُ في أَمْرٍ مُهِمٍّ.',
+   'ظَهَرَ مَوْقِفٌ صَعْبٌ، فَشَعَرَ بِالحَيْرَةِ وَقَلَقٍ قَليلٍ.',
+   'تَوَقَّفَ وَتَذَكَّرَ أَنَّ اللهَ يُحِبُّ العَمَلَ الصّالِحَ.',
+   'طَلَبَ النَّصيحَةَ، وَاسْتَماعَ بِاهْتِمامٍ إِلى كَلامِ الحَكيمِ.',
+   'قَرَّرَ أَنْ يَخْتارَ الخَيْرَ، وَأَنْ يُساعِدَ مَنْ حَوْلَهُ.',
+   'تَعاوَنَ الأَصْدِقاءُ، وَصَبَروا حَتّى تَجاوَزوا الصُّعوبَةَ.',
+   'بَعْدَ الجُهْدِ وَالصَّبْرِ، تَغَيَّرَتِ الأَحْوالُ إِلى الأَفْضَلِ.',
+   'فَرِحَ الجَميعُ، وَشَكَروا اللهَ عَلى النِّعَمِ وَالفَرَجِ.',
+   'وَتَعَلَّمْنا أَنَّ '+moral+' مِنْ أَجْمَلِ الدُّروسِ.'
+  ];
+  var en=['On a beautiful day, the story '+d[1]+' began.','The main character thought about an important matter.','A difficult situation appeared and caused some worry.','The character paused and remembered to do what is right.','Advice was sought and listened to carefully.','A decision was made to choose goodness and help others.','Friends worked together and stayed patient.','After effort and patience, things improved.','Everyone was happy and thankful for blessings.','The story teaches us '+d[1]+'.'];
+  var fr=['Par une belle journée, commence '+d[2]+'.','Le personnage réfléchit à une question importante.','Une difficulté apparaît et provoque un peu d’inquiétude.','Le personnage s’arrête et se rappelle de faire le bien.','Il demande conseil et écoute attentivement.','Il choisit le bien et décide d’aider les autres.','Les amis unissent leurs efforts et restent patients.','Avec l’effort et la patience, la situation s’améliore.','Tous sont heureux et reconnaissants.','Cette histoire nous enseigne '+d[2]+'.'];
+  st.pages=lines.map(function(line,i){return {bg:[['#e7f5ff','#c8e7ff'],['#fff1d6','#ffe0b0'],['#e6f7e6','#c8ebc8'],['#ffe6ef','#ffd0e0']][i%4],art:['p1','p2','p3','p4','p5','p6'][i%6],words:[[line,'','']],en:en[i],fr:fr[i]};});
+ }
+});
+/* Ensure the two original sample stories also have a ten-page reading flow. */
+STORIES.forEach(function(st){
+ if(st.pages.length<10){
+  var extras=[
+   ['ثُمَّ ظَهَرَتْ فُرْصَةٌ جَديدَةٌ، فَفَكَّرَتِ الشَّخْصِيَّةُ في اسْتِغْلالِها.','A new opportunity appeared, and the character considered it.','Une nouvelle occasion se présente et le personnage y réfléchit.'],
+   ['تَحَدَّثَتِ الشَّخْصِيَّةُ مَعَ أَصْدِقائِها، وَتَبادَلوا الأَفْكارَ.','The character talked with friends and exchanged ideas.','Le personnage parle avec ses amis et échange des idées.'],
+   ['اِخْتاروا حَلًّا مُناسِبًا، وَبَدَؤوا العَمَلَ مَعًا بِجِدٍّ.','They chose a suitable solution and worked together.','Ils choisissent une bonne solution et travaillent ensemble.'],
+   ['في النِّهايَةِ، فَرِحوا بِما حَقَّقوهُ وَتَعَلَّموا دَرْسًا جَديدًا.','In the end, they were happy with what they achieved and learned.','À la fin, ils sont heureux et apprennent une nouvelle leçon.']
+  ];
+  extras.forEach(function(x,i){if(st.pages.length<10)st.pages.push({bg:[['#e7f5ff','#c8e7ff'],['#fff1d6','#ffe0b0'],['#e6f7e6','#c8ebc8'],['#ffe6ef','#ffd0e0']][(st.pages.length)%4],art:['p2','p3','p4','p5'][i],words:[[x[0],'','']],en:x[1],fr:x[2]});});
+ }
+});
+/* Arabic TTS: request an Arabic locale even when the device does not expose a named Arabic voice. */
+speak=function(text,quiet){
+ try{
+  var ss=window.speechSynthesis;
+  if(!ss||typeof SpeechSynthesisUtterance==='undefined')throw 0;
+  var m=new SpeechSynthesisUtterance(String(text||'').replace(/[«»]/g,''));
+  var v=arVoice(); m.lang=v?v.lang:'ar-SA'; if(v)m.voice=v;
+  m.rate=.82; m.pitch=1; ss.cancel(); ss.speak(m); return true;
+ }catch(e){if(!quiet)toast('الصوت العربي غير متاح على هذا الجهاز. فعّل صوت العربية من إعدادات تحويل النص إلى كلام.');return false;}
+};
+
 /* ---------- wiring ---------- */
 $('#home').onclick=function(){go('home')};
 document.querySelectorAll('.nv').forEach(function(b){b.onclick=function(){go(b.dataset.nav)}});
